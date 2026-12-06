@@ -14,9 +14,9 @@ CREATE ROLE IF NOT EXISTS LOADER
   COMMENT = 'Escribe en HC_RAW. Usado por procesos de ingesta.';
 
 -- ===== TRANSFORMER =====
--- Rol destinado a lectura de capa RAW y escritura en capa STAGE. Usado por procesos de transformación. Rol de dbt.
+-- Rol destinado a lectura de capa RAW y escritura en capa DEV y PROD. Usado por procesos de transformación. Rol de dbt.
 CREATE ROLE IF NOT EXISTS TRANSFORMER
-  COMMENT = 'Lee de HC_RAW y escribe en HC_STAGE. Usado por procesos de transformación.';
+  COMMENT = 'Lee de HC_RAW y escribe en HC_DEV y PROD. Usado por procesos de transformación.';
 
 -- ===== REPORTER =====
 -- Rol destinado a lectura de capa PROD. Usado por procesos de reporting.
@@ -33,12 +33,12 @@ GRANT ROLE TRANSFORMER TO ROLE SYSADMIN;
 GRANT ROLE REPORTER TO ROLE SYSADMIN;
 
 -- Le damos los tres roles a tu usuario para poder probar cada uno con USE ROLE
-GRANT ROLE LOADER TO USER nachomajoo92;
-GRANT ROLE TRANSFORMER TO USER nachomajoo92;
-GRANT ROLE REPORTER TO USER nachomajoo92;
+GRANT ROLE LOADER TO USER <username;
+GRANT ROLE TRANSFORMER TO USER <username;
+GRANT ROLE REPORTER TO USER <username;
 
 -- Rol por defecto al iniciar sesión. Se trabaja con el rol de menor privilegio
-ALTER USER nachomajoo92 SET DEFAULT_ROLE = TRANSFORMER;
+ALTER USER <username SET DEFAULT_ROLE = TRANSFORMER;
 
 -- Validación: quién tiene cada rol.
 SHOW GRANTS OF ROLE LOADER;
