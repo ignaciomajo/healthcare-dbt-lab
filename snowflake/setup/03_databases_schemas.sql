@@ -24,7 +24,7 @@ CREATE SCHEMA IF NOT EXISTS HC_RAW.META
 -- ===== DEV =====
 
 CREATE DATABASE IF NOT EXISTS HC_DEV
-  COMMENT = 'Capa DEV. Contiene los datos transformados y listos para ser consumidos por reporting.';
+  COMMENT = 'Capa DEV. Sandbox de desarrollo de DBT.';
 
 
 

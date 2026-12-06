@@ -132,5 +132,10 @@ GRANT USAGE ON DATABASE HC_PROD                           TO ROLE REPORTER;
 
 GRANT USAGE ON SCHEMA   HC_PROD.MARTS                     TO ROLE REPORTER;
 
--- Acceso de lectura a las tablas de capa PROD. (minimum necessary para reporting)
+-- Acceso de lectura a las tablas y views de capa PROD. (minimum necessary para reporting)
+
+GRANT SELECT ON ALL TABLES IN SCHEMA HC_PROD.MARTS        TO ROLE REPORTER;
+GRANT SELECT ON ALL VIEWS IN SCHEMA HC_PROD.MARTS         TO ROLE REPORTER;
+
+GRANT SELECT ON FUTURE TABLES IN SCHEMA HC_PROD.MARTS     TO ROLE REPORTER;
 GRANT SELECT ON FUTURE VIEWS IN SCHEMA HC_PROD.MARTS      TO ROLE REPORTER;
