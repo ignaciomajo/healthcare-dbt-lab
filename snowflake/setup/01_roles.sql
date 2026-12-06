@@ -2,6 +2,8 @@
 -- 01_roles.sql
 -- Creación de roles funcionales del proyecto.
 -- Se ejecuta con: SECURITYADMIN.
+-- NOTA: Utilizar SELECT CURRENT_USER() y reemplazar en el placeholder "<username>" por el nombre de usuario que se está utilizando 
+--       para ejecutar los scripts.
 -- =====================================================================
 
 -- Cambia el rol activo de la sesión. Desde acá, todo corre con los
@@ -23,9 +25,16 @@ CREATE ROLE IF NOT EXISTS TRANSFORMER
 CREATE ROLE IF NOT EXISTS REPORTER
   COMMENT = 'Solo lectura sobre HC_PROD.MARTS.';
 
+USE ROLE ACCOUNTADMIN;
+GRANT ROLE LOADER      TO USER "<username>";
+GRANT ROLE TRANSFORMER TO USER "<username>";
+GRANT ROLE REPORTER    TO USER "<username>";
+ALTER USER "<username>" SET DEFAULT_ROLE = TRANSFORMER;
 
 
-  -- Jerarquía: GRANT ROLE <hijo> TO ROLE <padre>.
+USE ROLE SECURITYADMIN;
+
+-- Jerarquía: GRANT ROLE <hijo> TO ROLE <padre>.
 -- Con esto SYSADMIN hereda lo que pueden hacer los tres roles.
 -- Para que los objetos que creen estos roles queden dentro alcance de SYSADMIN.
 GRANT ROLE LOADER TO ROLE SYSADMIN;
@@ -33,12 +42,12 @@ GRANT ROLE TRANSFORMER TO ROLE SYSADMIN;
 GRANT ROLE REPORTER TO ROLE SYSADMIN;
 
 -- Le damos los tres roles a tu usuario para poder probar cada uno con USE ROLE
-GRANT ROLE LOADER TO USER <username>;
-GRANT ROLE TRANSFORMER TO USER <username>;
-GRANT ROLE REPORTER TO USER <username>;
+GRANT ROLE LOADER TO USER "<username>";
+GRANT ROLE TRANSFORMER TO USER "<username>";
+GRANT ROLE REPORTER TO USER "<username>";
 
 -- Rol por defecto al iniciar sesión. Se trabaja con el rol de menor privilegio
-ALTER USER <username> SET DEFAULT_ROLE = TRANSFORMER;
+ALTER USER "<username>" SET DEFAULT_ROLE = TRANSFORMER;
 
 -- Validación: quién tiene cada rol.
 SHOW GRANTS OF ROLE LOADER;
