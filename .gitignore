@@ -1,0 +1,23 @@
+# --- datos: NUNCA se versionan (en el mundo real serian PHI) ---
+data/
+
+# --- secretos / credenciales ---
+profiles.yml
+*.p8
+*.pem
+.env
+.env.*
+
+# --- dbt ---
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# --- python / editor ---
+__pycache__/
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
