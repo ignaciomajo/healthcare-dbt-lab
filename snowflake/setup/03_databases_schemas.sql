@@ -26,8 +26,6 @@ CREATE SCHEMA IF NOT EXISTS HC_RAW.META
 CREATE DATABASE IF NOT EXISTS HC_DEV
   COMMENT = 'Capa DEV. Contiene los datos transformados y listos para ser consumidos por reporting.';
 
-CREATE SCHEMA IF NOT EXISTS HC_DEV.DBT_USER
-  COMMENT = 'Esquema para datos de procesos de limpieza y transformación.';
 
 
 -- ===== PROD ====
@@ -36,7 +34,7 @@ CREATE DATABASE IF NOT EXISTS HC_PROD
   COMMENT = 'Capa PROD. Contiene los datos listos para ser consumidos por reporting.';
 
 CREATE SCHEMA IF NOT EXISTS HC_PROD.STAGING
-  COMMENT: 'Esquema para datos en fase de staging.'
+  COMMENT = 'Esquema para datos en fase de staging.';
 
 CREATE SCHEMA IF NOT EXISTS HC_PROD.INTERMEDIATE 
   COMMENT = 'Esquema para datos intermedios productivos.';

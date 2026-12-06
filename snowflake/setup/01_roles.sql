@@ -33,12 +33,12 @@ GRANT ROLE TRANSFORMER TO ROLE SYSADMIN;
 GRANT ROLE REPORTER TO ROLE SYSADMIN;
 
 -- Le damos los tres roles a tu usuario para poder probar cada uno con USE ROLE
-GRANT ROLE LOADER TO USER <username;
-GRANT ROLE TRANSFORMER TO USER <username;
-GRANT ROLE REPORTER TO USER <username;
+GRANT ROLE LOADER TO USER <username>;
+GRANT ROLE TRANSFORMER TO USER <username>;
+GRANT ROLE REPORTER TO USER <username>;
 
 -- Rol por defecto al iniciar sesión. Se trabaja con el rol de menor privilegio
-ALTER USER <username SET DEFAULT_ROLE = TRANSFORMER;
+ALTER USER <username> SET DEFAULT_ROLE = TRANSFORMER;
 
 -- Validación: quién tiene cada rol.
 SHOW GRANTS OF ROLE LOADER;
