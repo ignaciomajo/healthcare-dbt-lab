@@ -3,6 +3,7 @@ data/
 
 # --- secretos / credenciales ---
 profiles.yml
+git_commands.md
 *.p8
 *.pem
 .env
