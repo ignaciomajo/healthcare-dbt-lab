@@ -4,11 +4,6 @@
 -- Se ejecuta con: LOADER (tiene COPY INTO en RAW).
 -- =================================================
 
-
-
-
-
--- LOADER crea los objetos (es su dueño. Es parte del ownership model.)
 USE ROLE LOADER;
 USE SECONDARY ROLES NONE;
 
@@ -16,7 +11,7 @@ USE WAREHOUSE WH_LOADER;
 
 
 -- ==============================================================
--- EHR: carga de archivos CSV (patients, providers, encounters)
+-- EHR: carga de archivos CSV (patients, encounters)
 -- ==============================================================
 
 
@@ -111,7 +106,7 @@ COPY INTO HC_RAW.EHR.RAW_DIAGNOSES (
 -- paid_amount|claim_status|updated_at
 
 
--- Nuva Estructura (agregada denial_reason_code)
+-- Nueva Estructura (agregada denial_reason_code)
 -- claim_id|encounter_id|patient_id|claim_status|payer|cpt_code|service_date|submitted_date|billed_amount|allowed_amount|
 -- paid_amount|denial_reason_code|updated_at
 
@@ -141,29 +136,3 @@ COPY INTO HC_RAW.BILLING.RAW_CLAIMS (
   FILE_FORMAT = (FORMAT_NAME = HC_RAW.BILLING.FF_CSV_PIPE)
   ON_ERROR = 'ABORT_STATEMENT'
 ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
