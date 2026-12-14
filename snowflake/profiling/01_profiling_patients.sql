@@ -1,5 +1,5 @@
 -- =====================================================================
--- 01_profile_patients.sql
+-- 01_profiling_patients.sql
 -- Profiling de HC_RAW.EHR.RAW_PATIENTS. Solo lectura.
 -- Se ejecuta con: TRANSFORMER (perfila quien transforma, no quien carga).
 -- =====================================================================
@@ -65,17 +65,6 @@ NOTA sobre lo observado en esta query:
 -- 3. COMPLETENESS: nulos y vacios (TRIM atrapa los campos de solo espacios).
 
 
-SELECT
-    patient_id, mrn
-FROM
-    HC_RAW.EHR.RAW_PATIENTS
-WHERE
-    mrn IS NULL OR NOT REGEXP_LIKE(mrn, 'MRN[0-9]{8}');
-
-
--- No hay valores nulos o con error de formato en MRN
-
-
 
 SELECT
     COUNT_IF(mrn IS NULL or TRIM(mrn) = '') AS mrn_missing,
@@ -130,9 +119,6 @@ SELECT DISTINCT(SEX) FROM HC_RAW.EHR.RAW_PATIENTS;
 /*
 11 valores distintos para esta columna (entre ellos NULL y Unknown que implicarían lo mismo)
 */
-
-SELECT 
-    UPPER(DISTINCT(address_state)) AS norm_state,
     
 
 -- 5. DOMAIN: valores crudos vs. valores normalizados.
