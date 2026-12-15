@@ -166,6 +166,6 @@ Diferentes convenciones para los números telefónicos. Definir y unificar
 SELECT DOB FROM HC_RAW.EHR.RAW_PATIENTS LIMIT 50;
 SELECT DOB FROM HC_RAW.EHR.RAW_PATIENTS WHERE DOB IS NULL LIMIT 1;
 /*
-Inconsistencias en el formato de fechas: YYYY/MM/DD, YYYY-MM-DD, MM/DD/YYYY, DD-M-YYYY, MM/DD/YYYY
+Inconsistencias en el formato de fechas: YYYY/MM/DD, YYYY-MM-DD, MM/DD/YYYY, DD-M-YYYY
 Incluso casos que no se puede descifrar si es MM/DD o DD/MM (por regla general tomaría MM/DD siendo que así escriben en USA, pero no es 100% correcto hacer estas asunciones)
 */
